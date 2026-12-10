@@ -7,7 +7,7 @@ no file reads, fully deterministic.
 """
 
 LESSON = (
-    "Never invest money you'd need to sell in a panic -- "
+    "Only invest money you can watch fall 50% and still sleep -- "
     "the market pays patience and punishes urgency."
 )
 
@@ -19,7 +19,8 @@ That trade cost you more than money: it cost you trust in yourself.
 
 So here is the one thing to hold on to: {lesson}
 
-When the next crash comes, read this first. Then do nothing.
+When the next crash comes, read this first. Then do nothing --
+doing nothing is the trade.
 
 -- Me
 """.format(lesson=LESSON)
