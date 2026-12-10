@@ -2,9 +2,12 @@
 """Letter to Your Future Self: One Crypto Lesson.
 
 A short letter to my future self about the one crypto lesson worth
-remembering. Prints the letter to stdout. Stdlib only, no network,
+remembering. Prints the letter to stdout and writes the same text to
+entry.txt in the make.fun output directory. Stdlib only, no network,
 no file reads, fully deterministic.
 """
+
+import os
 
 LESSON = (
     "Only invest money you can watch fall 50% and still sleep -- "
@@ -28,6 +31,10 @@ doing nothing is the trade.
 
 def main() -> None:
     print(LETTER, end="")
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LETTER if LETTER.endswith("\n") else LETTER + "\n")
 
 
 if __name__ == "__main__":
